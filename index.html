@@ -161,6 +161,7 @@ details.hint2 summary{cursor:pointer;min-height:44px;display:inline-flex;align-i
 .opt2.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 14%,var(--bg))}.opt2.ko .lt{background:var(--ko);color:#fff}
 .def{font-family:Outfit,sans-serif;font-size:clamp(20px,3vw,25px);line-height:1.25;margin:0 0 16px}
 .setup label{display:block;font-weight:600;margin:14px 0 6px}
+mark.nb{background:#ffe066;color:#17181c;border-radius:3px;padding:0 2px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -195,6 +196,7 @@ details.hint2 summary{cursor:pointer;min-height:44px;display:inline-flex;align-i
 <ul>
 <li>Para sacar <b>7–8</b> hay que reconocer el proceso, explicarlo entero y <b>nombrar todos los elementos clave</b>.</li>
 <li>Si falta algún nombre importante, baja a 5–6 aunque la explicación esté bien.</li>
+<li><mark class="nb">Resaltado en amarillo</mark> = conceptos nuevos que el profesor ha añadido en negrita a la lista de repaso.</li>
 <li>En la Sumativa 2 las preguntas eran cortas: «¿Cómo se llama…?» y se responde con el nombre exacto.</li>
 </ul>
 </div>
@@ -609,7 +611,7 @@ const D=[
 ['cir','Circulación que conecta el corazón con los pulmones.','Circulación pulmonar o menor','Circulación sistémica o mayor','Circulación capilar','Circulación venosa'],
 ['cir','Circulación que conecta el corazón con el resto del organismo.','Circulación sistémica o mayor','Circulación pulmonar o menor','Circulación capilar','Circulación venosa'],
 ['exc','Órganos que filtran la sangre y forman la orina.','Riñones','Uréteres','Vejiga','Hígado'],
-['exc','Unidad funcional del riñón; hay más de un millón en cada uno.','Nefrón','Neurona','Alvéolo','Uréter'],
+['exc','Unidad funcional del riñón; hay más de un millón en cada uno.','Nefrón (nefrona)','Neurona','Alvéolo','Uréter'],
 ['exc','Conductos que llevan la orina desde los riñones hasta la vejiga.','Uréteres','Uretra','Venas renales','Bronquios'],
 ['exc','Órgano elástico que almacena la orina hasta su expulsión.','Vejiga','Vesícula biliar','Riñón','Estómago'],
 ['exc','Conducto que lleva la orina desde la vejiga hasta el exterior.','Uretra','Uréter','Recto','Esófago'],
@@ -707,9 +709,58 @@ const D=[
 ['sen','Órgano más grande del cuerpo (unos 2 m²), formado por epidermis y dermis, donde está el sentido del tacto.','Piel','Dermis','Epidermis','Hipodermis'],
 ['sen','Capa de la piel con las neuronas sensitivas, los vasos sanguíneos y las glándulas.','Dermis','Epidermis','Hipodermis','Pleura'],
 ['sen','Receptores que responden a sustancias químicas, como los del olfato y el gusto.','Quimiorreceptores','Fotorreceptores','Mecanorreceptores','Termorreceptores'],
-['sen','Receptores de la piel que detectan la presión.','Mecanorreceptores','Termorreceptores','Fotorreceptores','Quimiorreceptores']
+['sen','Receptores de la piel que detectan la presión.','Mecanorreceptores','Termorreceptores','Fotorreceptores','Quimiorreceptores'],
+['dig', 'Líquido que segregan las glándulas salivales y que contiene la amilasa salival.', 'Saliva', 'Jugo gástrico', 'Bilis', 'Jugo pancreático'],
+['dig', 'Acto de tragar: la lengua empuja el bolo hacia la faringe y de ahí pasa al esófago.', 'Deglución', 'Masticación', 'Ingestión', 'Absorción'],
+['dig', 'Contracciones musculares rítmicas que empujan el bolo a lo largo del tubo digestivo.', 'Movimientos peristálticos', 'Deglución', 'Masticación', 'Bandas musculares'],
+['dig', 'Jugo que segregan las glándulas gástricas, con ácido clorhídrico, pepsina y moco.', 'Jugo gástrico', 'Jugo pancreático', 'Jugo intestinal', 'Bilis'],
+['dig', 'Ácido del jugo gástrico que crea un medio ácido, activa enzimas y elimina microorganismos.', 'Ácido clorhídrico', 'Pepsina', 'Bilis', 'Amilasa'],
+['dig', 'Primera parte del intestino delgado (unos 25 cm), donde llegan la bilis y el jugo pancreático.', 'Duodeno', 'Yeyuno', 'Íleon', 'Ciego'],
+['dig', 'Parte media del intestino delgado (unos 3 m), donde se absorben la mayoría de los nutrientes.', 'Yeyuno', 'Duodeno', 'Íleon', 'Colon'],
+['dig', 'Última parte del intestino delgado (unos 3,5 m), que conecta con el intestino grueso.', 'Íleon', 'Yeyuno', 'Duodeno', 'Ciego'],
+['dig', 'Primera parte del intestino grueso: una bolsa donde desemboca el íleon y de la que cuelga el apéndice.', 'Ciego', 'Colon', 'Recto', 'Duodeno', 'x'],
+['dig', 'Parte más larga del intestino grueso, que absorbe el agua de los restos y forma las heces.', 'Colon', 'Recto', 'Ciego', 'Íleon'],
+['dig', 'Restos no digeridos (celulosa, bacterias y células muertas) que se forman en el intestino grueso.', 'Heces', 'Quimo', 'Bolo alimenticio', 'Orina'],
+['res', 'Salida del aire de los pulmones; es un proceso pasivo en el que el diafragma se relaja y sube.', 'Espiración', 'Inspiración', 'Difusión', 'Deglución'],
+['res', 'Músculos situados entre las costillas que, junto al diafragma, mueven la caja torácica.', 'Músculos intercostales', 'Diafragma', 'Pleura', 'Bandas musculares'],
+['res', 'Pliegues de la laringe que vibran al pasar el aire y producen la voz.', 'Cuerdas vocales', 'Epiglotis', 'Cornetes', 'Vibrisas'],
+['res', 'Paso del O₂ del alvéolo a la sangre y del CO₂ de la sangre al alvéolo, por difusión.', 'Intercambio gaseoso', 'Espiración', 'Respiración celular', 'Filtración'],
+['cir', 'Ramificaciones más finas de las arterias, que llevan la sangre hasta los capilares.', 'Arteriolas', 'Vénulas', 'Capilares', 'Venas'],
+['cir', 'Válvula situada entre la aurícula derecha y el ventrículo derecho.', 'Válvula tricúspide', 'Válvula mitral', 'Válvula semilunar', 'Nódulo sinusal', 'x'],
+['cir', 'Válvula situada entre la aurícula izquierda y el ventrículo izquierdo.', 'Válvula mitral', 'Válvula tricúspide', 'Válvula semilunar', 'Nódulo sinusal', 'x'],
+['cir', 'Válvulas a la salida de los ventrículos hacia la aorta y la arteria pulmonar; también las hay en algunas venas.', 'Válvulas semilunares', 'Válvula mitral', 'Válvula tricúspide', 'Aurículas'],
+['cir', 'Arterias que llevan la sangre pobre en oxígeno desde el ventrículo derecho hasta los pulmones.', 'Arterias pulmonares', 'Venas pulmonares', 'Aorta', 'Venas cavas'],
+['cir', 'Venas que llevan la sangre oxigenada desde los pulmones hasta la aurícula izquierda.', 'Venas pulmonares', 'Arterias pulmonares', 'Venas cavas', 'Aorta'],
+['cir', 'Venas que devuelven la sangre pobre en oxígeno del cuerpo a la aurícula derecha.', 'Venas cavas', 'Venas pulmonares', 'Arterias pulmonares', 'Aorta'],
+['exc', 'Sustancia de desecho tóxica que forma el 2 % de la orina y se descompone en amoníaco.', 'Urea', 'Bilis', 'Glucosa', 'Plasma'],
+['ner', 'Cordones de fibras nerviosas (axones) del sistema nervioso periférico que conectan el SNC con los órganos.', 'Nervios', 'Ganglios nerviosos', 'Médula espinal', 'Neuronas', 'x'],
+['ner', 'Agrupaciones de cuerpos de neuronas situadas fuera del SNC, en el sistema nervioso periférico.', 'Ganglios nerviosos', 'Ganglios basales', 'Nervios', 'Sustancia negra', 'x'],
+['ner', 'Zona de comunicación entre una neurona y otra célula, donde se liberan los neurotransmisores.', 'Sinapsis', 'Axón', 'Dendrita', 'Vaina de mielina'],
+['ner', 'Sustancias químicas que liberan los botones sinápticos para pasar la información a otra célula, como la dopamina.', 'Neurotransmisores', 'Hormonas', 'Enzimas', 'Impulsos motores'],
+['ner', 'Células del sistema nervioso que no son neuronas y cumplen funciones de soporte, protección y mantenimiento.', 'Células gliales', 'Interneuronas', 'Neuronas motoras', 'Células diana'],
+['ner', 'Células que producen la vaina de mielina en el sistema nervioso periférico.', 'Células de Schwann', 'Oligodendrocitos', 'Astrocitos', 'Microglía'],
+['end', 'Glándulas que segregan hormonas que viajan por la sangre.', 'Glándulas endocrinas', 'Glándulas salivales', 'Glándulas sudoríparas', 'Glándulas gástricas'],
+['end', 'Moléculas químicas que viajan por la sangre hasta sus órganos o células diana.', 'Hormonas', 'Enzimas', 'Neurotransmisores', 'Plaquetas'],
+['end', 'Células que tienen receptores para una hormona y por eso responden a ella.', 'Células diana', 'Células gliales', 'Glóbulos blancos', 'Células de Schwann'],
+['end', 'Proteínas de las células diana a las que se une una hormona concreta, como una llave en su cerradura.', 'Receptores hormonales', 'Neurotransmisores', 'Enzimas', 'Botones sinápticos', 'x'],
+['end', 'Glándulas situadas sobre los riñones que producen cortisol, aldosterona y adrenalina.', 'Glándulas suprarrenales', 'Gónadas', 'Tiroides', 'Hipófisis'],
+['end', 'Hormona de los ovarios que prepara el útero para el embarazo y ayuda a mantenerlo.', 'Progesterona', 'Estrógenos', 'Testosterona', 'Oxitocina', 'x'],
+['sen', 'Zona central de la retina con muchísimos conos, donde la visión es más nítida.', 'Fóvea', 'Punto ciego', 'Pupila', 'Cristalino', 'x'],
+['sen', 'Zona de la retina por donde sale el nervio óptico; no tiene conos ni bastones y por eso ahí no vemos.', 'Punto ciego', 'Fóvea', 'Pupila', 'Humor vítreo', 'x'],
+['sen', 'Parte del oído llena de aire formada por el pabellón auditivo y el conducto auditivo externo.', 'Oído externo', 'Oído medio', 'Oído interno', 'Cóclea'],
+['sen', 'Parte del oído llena de aire con el tímpano, los tres huesecillos y la trompa de Eustaquio.', 'Oído medio', 'Oído externo', 'Oído interno', 'Conducto auditivo externo'],
+['sen', 'Parte del oído llena de líquido, con la cóclea y los conductos semicirculares.', 'Oído interno', 'Oído medio', 'Oído externo', 'Tímpano'],
+['sen', 'Conducto del oído externo que lleva las ondas sonoras hasta el tímpano.', 'Conducto auditivo externo', 'Trompa de Eustaquio', 'Cóclea', 'Pabellón auditivo'],
+['sen', 'Pequeñas estructuras dentro de las papilas gustativas que contienen las células receptoras del gusto.', 'Botones gustativos', 'Papilas gustativas', 'Glándulas salivales', 'Botones sinápticos', 'x'],
+['sen', 'Células de los botones gustativos que detectan las sustancias disueltas en la saliva y generan el impulso nervioso.', 'Células receptoras gustativas', 'Células ciliadas', 'Conos', 'Mecanorreceptores', 'x'],
+['sen', 'Extremos de neuronas sensitivas sin envoltura, en la piel, que detectan sobre todo el dolor y la temperatura.', 'Terminaciones nerviosas libres', 'Corpúsculo de Pacini', 'Botones sinápticos', 'Cilios olfativos', 'x'],
+['sen', 'Receptores que detectan el dolor.', 'Nociceptores', 'Mecanorreceptores', 'Termorreceptores', 'Quimiorreceptores', 'x'],
+['sen', 'Receptores de la piel que detectan el frío y el calor.', 'Termorreceptores', 'Mecanorreceptores', 'Nociceptores', 'Fotorreceptores'],
+['sen', 'Prolongaciones de las células olfativas de la mucosa nasal donde se captan las moléculas de olor.', 'Cilios olfativos', 'Vibrisas', 'Cornetes', 'Microvellosidades', 'x'],
+['sen', 'Estructura del encéfalo que recibe los impulsos de las células olfativas y los envía al cerebro.', 'Bulbo olfatorio', 'Bulbo raquídeo', 'Cornetes', 'Nervio auditivo', 'x']
 ];
 
+const NB=new Set([9, 17, 26, 43, 49, 54, 55, 61, 62, 63, 65, 127, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211]);
 const $=s=>document.querySelector(s);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LS={get(k,d){try{const v=localStorage.getItem('bio-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bio-'+k,JSON.stringify(v))}catch(e){}}};
@@ -736,8 +787,9 @@ const steps=[
 {c:'#c22738',tm:'40 min',t:'2. Explica el proceso',d:`Explica en voz alta y marca las palabras clave que has dicho. ${pdone.size} de ${P.length} dominados.`,pct:pPct,done:pPct>=100,b:'Ir a procesos',go:'proc'},
 {c:'#6c3fb8',tm:'30 min',t:'3. Repite tus fallos',d:fLeft?`Te quedan ${fLeft} preguntas falladas. Repítelas hasta que no quede ninguna.`:(fDone?'¡No te queda ningún fallo!':'Aquí aparecerán las que falles en el paso 1.'),pct:fDone?100:0,done:fDone,b:'Repasar fallos',go:'fallos'},
 {c:'#17866a',tm:'10 min',t:'4. Último vistazo',d:'Mira solo los dibujos de los procesos y repasa los trucos. Y a dormir.',pct:0,done:false,b:'Ver dibujos',go:'proc'},
-{c:'#0f766e',tm:'Extra',t:'5. Test tipo examen',d:`Como el examen: una definición y 4 palabras, solo una es correcta. Llevas ${tknown.size+tfail.size} de ${D.length} (${tknown.size} bien).`,pct:Math.round((tknown.size+tfail.size)/D.length*100),done:tknown.size===D.length,b:(tknown.size+tfail.size)?'Continuar':'Empezar',go:'test'}];
-$('#steps').innerHTML=steps.map(s=>`<div class="stp ${s.done?'done':''}" style="--c:${s.c}"><div class="tm">${s.tm}</div><div><b>${s.t}</b><p>${s.d}</p><div class="pb"><i style="width:${s.pct}%"></i></div></div><button class="go" data-go="${s.go}">${s.b}</button></div>`).join('');
+{c:'#0f766e',tm:'Extra',t:'5. Test tipo examen',d:`Como el examen: una definición y 4 palabras, solo una es correcta. Llevas ${tknown.size+tfail.size} de ${D.length} (${tknown.size} bien).`,pct:Math.round((tknown.size+tfail.size)/D.length*100),done:tknown.size===D.length,b:(tknown.size+tfail.size)?'Continuar':'Empezar',go:'test'},
+{c:'#c99a00',tm:'Nuevo',t:'6. Conceptos nuevos del profesor',d:`Los ${NB.size} conceptos que el profesor ha añadido en negrita a la lista. Están <mark class="nb">resaltados en amarillo</mark> en toda la web. Llevas ${[...NB].filter(i=>tknown.has(i)).length} bien.`,pct:Math.round([...NB].filter(i=>tknown.has(i)).length/NB.size*100),done:[...NB].every(i=>tknown.has(i)),b:'Hacer test',tm2:'nb'}];
+$('#steps').innerHTML=steps.map(s=>`<div class="stp ${s.done?'done':''}" style="--c:${s.c}"><div class="tm">${s.tm}</div><div><b>${s.t}</b><p>${s.d}</p><div class="pb"><i style="width:${s.pct}%"></i></div></div>${s.tm2?`<button class="go" data-tmode="${s.tm2}">${s.b}</button>`:`<button class="go" data-go="${s.go}">${s.b}</button>`}</div>`).join('');
 const tot=Math.round((kPct+pPct+(fDone?100:0))/3);$('#ringFg').style.strokeDashoffset=402*(1-tot/100);$('#ringTx').textContent=tot+'%';
 $('#hello').textContent=tot===0?'Dos horas, cuatro pasos':tot<50?'¡Buen comienzo!':tot<90?'¡Vas muy bien!':'¡Listo para el examen!'};
 $('#reset').onclick=()=>{if(!$('#reset').dataset.c){$('#reset').dataset.c=1;$('#reset').textContent='¿Seguro? Pulsa otra vez para borrar';return}known.clear();failed.clear();pdone.clear();tknown.clear();tfail.clear();st.kw={};save();deck=[];qi=0;$('#reset').textContent='Empezar de cero (borra el progreso)';delete $('#reset').dataset.c;drawPlan();toast('Progreso borrado')};
@@ -776,18 +828,18 @@ $('#pChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ps=b.dataset
 
 // test tipo examen
 let tsys='all',tn=20,tdeck=[],ti=0,tok=0,tdone=false,tmode='setup',topts=[];
-const startT=m=>{let ids=D.map((d,i)=>i);if(m==='fail')ids=ids.filter(i=>tfail.has(i));else if(m==='new')ids=ids.filter(i=>!tknown.has(i)&&!tfail.has(i));if(tsys!=='all')ids=ids.filter(i=>D[i][0]===tsys);ids=shuf(ids);if(m!=='fail')ids=ids.slice(0,tn);tdeck=ids;ti=0;tok=0;tmode=tdeck.length?'run':'empty';drawT()};
+const startT=m=>{let ids=D.map((d,i)=>i);if(m==='fail')ids=ids.filter(i=>tfail.has(i));else if(m==='nb')ids=ids.filter(i=>NB.has(i));else if(m==='new')ids=ids.filter(i=>!tknown.has(i)&&!tfail.has(i));if(tsys!=='all'&&m!=='nb')ids=ids.filter(i=>D[i][0]===tsys);ids=shuf(ids);if(m!=='fail'&&m!=='nb')ids=ids.slice(0,tn);tdeck=ids;ti=0;tok=0;tmode=tdeck.length?'run':'empty';drawT()};
 const drawT=()=>{const box=$('#tBox');
 if(tmode==='setup'||tmode==='empty'){box.innerHTML=`<div class="fc setup" style="--c:#0f766e"><h2>Test tipo examen</h2><p class="sub">Como dijo el profesor: te dan una <b>definición</b> y <b>4 palabras</b>; solo una es la correcta. Hay ${D.length} preguntas sacadas de la hoja de repaso.</p>${tmode==='empty'?'<p class="ans" style="font-size:20px">No quedan preguntas de ese tipo. ¡Bien!</p>':''}
 <label for="tSys">Tema</label><select id="tSys"><option value="all">Todos mezclados</option>${S.map(s=>`<option value="${s.id}" ${tsys===s.id?'selected':''}>${s.n} (${D.filter(d=>d[0]===s.id).length})</option>`).join('')}</select>
 <label for="tN">Número de preguntas</label><select id="tN">${[10,20,40,999].map(n=>`<option value="${n}" ${tn===n?'selected':''}>${n===999?'Todas':n}</option>`).join('')}</select>
-<div class="btns"><button class="go" id="tStart" style="margin:0">Empezar</button><button class="ghost" id="tNew" style="margin:0">Solo las que no he hecho</button>${tfail.size?`<button class="no" id="tFail">Mis fallos del test (${tfail.size})</button>`:''}</div>
+<div class="btns"><button class="go" id="tStart" style="margin:0">Empezar</button><button class="ghost" id="tNew" style="margin:0">Solo las que no he hecho</button><button class="go" data-tmode="nb" style="margin:0;background:#c99a00;color:#17181c">★ Conceptos nuevos del profesor (${NB.size})</button>${tfail.size?`<button class="no" id="tFail">Mis fallos del test (${tfail.size})</button>`:''}</div>
 <p class="small" style="margin-top:14px">Llevas ${tknown.size+tfail.size} de ${D.length} hechas · ${tknown.size} bien · ${tfail.size} por repasar.</p></div>`;
 const rd=()=>{tsys=$('#tSys').value;tn=+$('#tN').value};$('#tStart').onclick=()=>{rd();startT('all')};$('#tNew').onclick=()=>{rd();startT('new')};const f=$('#tFail');if(f)f.onclick=()=>{rd();startT('fail')};return}
 if(ti>=tdeck.length){const n=tdeck.length,nota=Math.round(tok/n*100)/10;box.innerHTML=`<div class="fc" style="--c:${nota>=7?'#16803c':nota>=5?'#b08d00':'#c01f2f'}"><div class="big" style="color:var(--c)">${tok}/${n}</div><p class="sub">Nota: <b>${nota.toLocaleString('es')}</b> sobre 10. ${tok===n?'¡Perfecto!':'Las falladas están en «Mis fallos».'}</p><div class="btns">${tfail.size?`<button class="go" data-tmode="fail" style="margin:0">Repetir mis fallos (${tfail.size})</button>`:''}<button class="ghost" id="tOther" style="margin:0">Otro test</button><button class="ghost" data-go="plan" style="margin:0">Volver al plan</button></div></div>`;$('#tOther').onclick=()=>{tmode='setup';drawT()};return}
 const i=tdeck[ti],d=D[i],s=SN[d[0]];tdone=false;topts=shuf([0,1,2,3]);
 box.innerHTML=`<div class="fc" style="--c:${s.c}"><div class="meta"><span>${s.n}${tfail.has(i)?' · la fallaste antes':''}</span><span>${ti+1} de ${tdeck.length} · aciertos ${tok}</span></div><div class="bar"><i style="width:${ti/tdeck.length*100}%"></i></div>
-<p class="small" style="margin:0 0 6px">¿A qué palabra corresponde esta definición?</p><p class="def">${d[1]}</p><div class="opts">${topts.map((k,n)=>`<button class="opt2" data-k="${k}"><span class="lt">${'ABCD'[n]}</span><span>${d[2+k]}</span></button>`).join('')}</div><div id="tfb"></div><p class="keys">Teclado: <kbd>A</kbd>–<kbd>D</kbd> o <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> siguiente</p></div>`;
+<p class="small" style="margin:0 0 6px">¿A qué palabra corresponde esta definición?</p><p class="def">${d[1]}</p>${d[6]==='x'?'<p class="small" style="margin:-8px 0 12px">⚠ Este concepto no viene en tus apuntes; definición añadida para el examen.</p>':''}<div class="opts">${topts.map((k,n)=>`<button class="opt2" data-k="${k}"><span class="lt">${'ABCD'[n]}</span><span>${d[2+k]}</span></button>`).join('')}</div><div id="tfb"></div><p class="keys">Teclado: <kbd>A</kbd>–<kbd>D</kbd> o <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> siguiente</p></div>`;
 box.querySelectorAll('.opt2').forEach(b=>b.onclick=()=>answerT(+b.dataset.k))};
 const answerT=k=>{if(tdone)return;tdone=true;const i=tdeck[ti],d=D[i];$('#tBox').querySelectorAll('.opt2').forEach(x=>{if(+x.dataset.k===0)x.classList.add('ok');else if(+x.dataset.k===k)x.classList.add('ko')});
 if(k===0){tok++;tknown.add(i);if(tfail.delete(i))toast('¡Fallo superado!')}else{tfail.add(i);tknown.delete(i)}save();
@@ -804,6 +856,15 @@ $('#fBox').addEventListener('click',e=>{const t=e.target.closest('[data-tok]');i
 const p=e.target.closest('[data-proc]');if(p){ps='all';go('proc');setTimeout(()=>$('#p'+p.dataset.proc).scrollIntoView({behavior:'smooth'}),50)}});
 
 badge();go(location.hash.slice(1)||'plan');
+
+// resaltado de conceptos nuevos (negrita del profesor)
+{const T=["Terminaciones nerviosas libres", "Células receptoras gustativas", "Movimientos peristálticos", "Conducto auditivo externo", "Glándulas suprarrenales", "Músculos intercostales", "Circulación sistémica", "Receptores hormonales", "Absorción intestinal", "Válvulas semilunares", "Circulación pulmonar", "Glándula suprarrenal", "Glándulas endocrinas", "Arterias pulmonares", "Músculo intercostal", "Intercambio gaseoso", "Válvula tricúspide", "Botones gustativos", "Células de Schwann", "Ganglios nerviosos", "Neurotransmisores", "Ácido clorhídrico", "Válvula semilunar", "Mecanorreceptores", "Venas pulmonares", "Arteria pulmonar", "Termorreceptores", "Cilios olfativos", "Neurotransmisor", "Cuerdas vocales", "Bulbo olfatorio", "Vesícula biliar", "Células gliales", "Válvula mitral", "Vena pulmonar", "Jugo gástrico", "Suprarrenales", "Células diana", "Progesterona", "Oído interno", "Célula diana", "Oído externo", "Nociceptores", "Célula glial", "Venas cavas", "Inspiración", "Hemoglobina", "Punto ciego", "Oído medio", "Arteriolas", "Espiración", "Plaquetas", "Deglución", "Vena cava", "Páncreas", "Diástole", "Hormonas", "Sinapsis", "Nervios", "Faringe", "Duodeno", "Nefrona", "Yeyuno", "Nefrón", "Saliva", "Lengua", "Aorta", "Ciego", "Colon", "Fóvea", "Íleon", "Heces", "Urea"];const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const RX=new RegExp('(?<![\\p{L}])('+T.map(esc).join('|')+')(?![\\p{L}])','giu');
+const hl=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('mark,.opt,.opt2,svg,script,style,select,option,.chip')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const t=n.nodeValue;RX.lastIndex=0;if(!RX.test(t))return;RX.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while((m=RX.exec(t))){f.append(t.slice(last,m.index));const k=document.createElement('mark');k.className='nb';k.textContent=m[0];f.append(k);last=m.index+m[0].length}f.append(t.slice(last));n.replaceWith(f)})};
+const SEL='.def,.q,.ans,.fi>div,.kw button,.model,.tip li,.proc h2';let q=false;const run=()=>{q=false;document.querySelectorAll(SEL).forEach(el=>{if(!el.dataset.hl){el.dataset.hl=1;hl(el)}})};
+new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});run();}
+
 }
 </script>
 </body>
